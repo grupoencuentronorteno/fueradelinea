@@ -1,0 +1,525 @@
+:root{
+  --bg:#000;
+  --text:#fff;
+  --muted:#777;
+  --border:rgba(255,255,255,.08);
+}
+
+/* =========================
+   RESET
+========================= */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Helvetica Neue', sans-serif;
+  overflow-x:hidden;
+}
+
+body.modal-open{
+  overflow:hidden;
+}
+
+/* =========================
+   NAV
+========================= */
+
+.nav{
+  position:fixed;
+  top:0;
+  width:100%;
+  z-index:1000;
+
+  backdrop-filter:blur(10px);
+  background:rgba(0,0,0,.2);
+
+  border-bottom:1px solid rgba(255,255,255,.04);
+
+  transition:.4s;
+}
+
+.nav-scroll{
+  background:rgba(0,0,0,.75);
+}
+
+.nav-inner{
+  max-width:1200px;
+  margin:auto;
+
+  padding:10px 30px;
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.nav a{
+  text-decoration:none;
+  color:white;
+
+  font-size:.7rem;
+  letter-spacing:3px;
+
+  transition:.3s;
+}
+
+.nav a:hover{
+  opacity:.7;
+}
+
+.nav-logo{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.nav-logo img{
+  width:130px;
+
+  object-fit:contain;
+
+  transition:.3s;
+}
+
+.nav-logo img:hover{
+  opacity:.8;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+  height:100vh;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  text-align:center;
+
+  position:relative;
+  overflow:hidden;
+}
+
+.hero-bg{
+  position:absolute;
+  inset:0;
+
+  background:
+  linear-gradient(
+    to bottom,
+    rgba(0,0,0,.3),
+    rgba(0,0,0,.75)
+  ),
+  url('https://i.imgur.com/19PxWpe.jpeg');
+
+  background-size:cover;
+  background-position:center;
+
+  transform:scale(1.05);
+
+  animation:slowZoom 10s ease infinite alternate;
+}
+
+@keyframes slowZoom{
+
+  from{
+    transform:scale(1.05);
+  }
+
+  to{
+    transform:scale(1.12);
+  }
+
+}
+
+.hero-content{
+  position:relative;
+  z-index:2;
+}
+
+.hero-title{
+  font-size:clamp(3rem, 8vw, 7rem);
+
+  font-weight:700;
+
+  letter-spacing:10px;
+  line-height:.9;
+
+  text-transform:uppercase;
+}
+
+.hero-sub{
+  margin-top:20px;
+
+  color:white;
+
+  font-size:.7rem;
+  letter-spacing:4px;
+}
+
+.hero button{
+  margin-top:35px;
+
+  padding:14px 34px;
+
+  background:transparent;
+  color:white;
+
+  border:1px solid rgba(255,255,255,.2);
+
+  font-size:.7rem;
+  letter-spacing:3px;
+
+  cursor:pointer;
+
+  transition:.3s;
+}
+
+.hero button:hover{
+  background:white;
+  color:black;
+}
+
+/* =========================
+   SECTION
+========================= */
+
+.section{
+  padding:120px 20px;
+
+  text-align:center;
+}
+
+.section h2{
+  margin-bottom:50px;
+
+  font-size:.8rem;
+  letter-spacing:5px;
+
+  color:white;
+}
+
+/* =========================
+   DROP
+========================= */
+
+.drop-section{
+  display:flex;
+  justify-content:center;
+}
+
+.trailer{
+  position:relative;
+
+  width:320px;
+  height:500px;
+
+  overflow:hidden;
+
+  border:1px solid rgba(255,255,255,.08);
+
+  background:#050505;
+}
+
+.trailer img{
+  width:100%;
+  height:100%;
+
+  object-fit:cover;
+
+  filter:brightness(.75);
+
+  transition:1s;
+}
+
+.trailer:hover img{
+  transform:scale(1.03);
+}
+
+.trailer-overlay{
+  position:absolute;
+
+  top:50%;
+  left:50%;
+
+  transform:translate(-50%, -50%);
+}
+
+.trailer-overlay h2{
+  font-size:.8rem;
+  letter-spacing:6px;
+
+  margin-bottom:10px;
+}
+
+.trailer-overlay p{
+  color:white;
+
+  font-size:.65rem;
+  letter-spacing:3px;
+}
+
+/* =========================
+   PRODUCTS
+========================= */
+
+.products{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+
+  gap:30px;
+}
+
+.card{
+  width:300px;
+
+  background:#050505;
+
+  border:1px solid rgba(255,255,255,.08);
+
+  overflow:hidden;
+
+  cursor:pointer;
+
+  transition:.4s;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+}
+
+.card img{
+  width:100%;
+  height:420px;
+
+  object-fit:cover;
+
+  display:block;
+
+  transition:.5s;
+}
+
+.card:hover img{
+  transform:scale(1.03);
+  opacity:.9;
+}
+
+.card h3{
+  padding:20px 0;
+
+  font-size:.8rem;
+  letter-spacing:3px;
+
+  font-weight:500;
+}
+
+.card button{
+  width:100%;
+
+  padding:16px;
+
+  background:transparent;
+  color:white;
+
+  border:none;
+  border-top:1px solid rgba(255,255,255,.08);
+
+  letter-spacing:3px;
+  font-size:.65rem;
+
+  cursor:pointer;
+
+  transition:.3s;
+}
+
+.card button:hover{
+  background:white;
+  color:black;
+}
+
+/* =========================
+   PRODUCT MODAL
+========================= */
+
+.product-modal{
+  position:fixed;
+  inset:0;
+
+  background:rgba(0,0,0,.92);
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  opacity:0;
+  pointer-events:none;
+
+  transition:.4s ease;
+
+  z-index:3000;
+}
+
+.product-modal.active{
+  opacity:1;
+  pointer-events:auto;
+}
+
+.modal-content{
+  position:relative;
+
+  width:90%;
+  max-width:420px;
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+
+  animation:modalFade .4s ease;
+}
+
+@keyframes modalFade{
+
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+}
+
+.modal-image{
+  width:100%;
+  height:560px;
+
+  object-fit:cover;
+
+  border:1px solid rgba(255,255,255,.08);
+}
+
+.close-modal{
+  position:absolute;
+
+  top:-45px;
+  right:0;
+
+  color:white;
+
+  font-size:1.2rem;
+
+  cursor:pointer;
+}
+
+.modal-gallery{
+  width:100%;
+
+  margin-top:15px;
+
+  display:flex;
+  justify-content:center;
+
+  gap:10px;
+}
+
+.modal-gallery img{
+  width:75px;
+  height:95px;
+
+  object-fit:cover;
+
+  border:1px solid rgba(255,255,255,.08);
+
+  cursor:pointer;
+
+  opacity:.6;
+
+  transition:.3s;
+}
+
+.modal-gallery img:hover{
+  opacity:1;
+  transform:scale(1.03);
+}
+
+/* =========================
+   INSTAGRAM
+========================= */
+
+.ig-btn{
+  display:inline-block;
+
+  margin-top:20px;
+  padding:14px 32px;
+
+  border:1px solid rgba(255,255,255,.15);
+
+  text-decoration:none;
+  color:white;
+
+  font-size:.7rem;
+  letter-spacing:3px;
+
+  transition:.3s;
+}
+
+.ig-btn:hover{
+  background:white;
+  color:black;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+  padding:40px 20px;
+
+  border-top:1px solid rgba(255,255,255,.05);
+
+  text-align:center;
+
+  color:#666;
+
+  font-size:.7rem;
+  letter-spacing:2px;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:768px){
+
+  .hero-title{
+    letter-spacing:5px;
+  }
+
+  .nav-inner{
+    padding:20px;
+  }
+
+  .products{
+    gap:20px;
+  }
+
+  .modal-image{
+    height:460px;
+  }
+
+}
